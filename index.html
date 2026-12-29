@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محور – النموذج التفاعلي</title>
+<meta name="claude:search" content="Arabic and English clickable prototype of Mehwar, a portfolio and project management system, with a demo sign-in screen. Browse a dashboard, rank project requests, update tasks, allocate resources and record risks. White and blue interface with green, amber and red status indicators.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d4ed8;--navy:#0b2a5b;--bg:#f5f8ff;--line:#dbe5f8;--mute:#5b6b86;--g:#15803d;--y:#b45309;--r:#dc2626;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+nav{background:var(--blue);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+nav b{color:#fff;font-size:24px;padding:0 10px 16px}
+nav button{background:none;border:0;color:#dbeafe;text-align:start;padding:10px;border-radius:8px;font:inherit;cursor:pointer}
+nav button[aria-current=true]{background:#fff;color:var(--blue);font-weight:600}
+main{padding:24px;min-width:0}
+h1{margin:0 0 16px;font-size:24px}h2{font-size:16px;margin:0 0 10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;overflow-x:auto}
+.grid .card{margin:0}
+.big{font-size:34px;font-weight:700;display:block}
+.g{color:var(--g)}.y{color:var(--y)}.r{color:var(--r)}
+table{width:100%;border-collapse:collapse;min-width:420px}
+td,th{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:#e6edfb;border-radius:4px;min-width:80px}
+.bar i{display:block;height:100%;border-radius:4px;max-width:100%}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+.link{background:none;border:0;color:var(--blue);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+input,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);max-width:100%}
+label{display:inline-flex;gap:6px;align-items:center;margin:0 12px 10px 0;flex-wrap:wrap}
+.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:340px}
+.matrix div{height:44px;border-radius:6px;display:grid;place-items:center;font-weight:700;color:var(--navy)}
+@media(max-width:700px){.app{display:block}nav{flex-direction:row;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0);padding:8px}nav b{display:none}nav button{white-space:nowrap}main{padding:14px}}
+.login[hidden],.app[hidden]{display:none}
+.login label{display:grid;margin:0}
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#fff}
+.hero{background:linear-gradient(150deg,var(--blue),var(--navy));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:48px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:520px;height:520px;border:2px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 60px #ffffff0d;inset-inline-end:-220px;bottom:-220px}
+.hero h1{font-size:64px;margin:0;line-height:1.3}.hero p{font-size:19px;max-width:26em;margin:8px 0}
+.side{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;padding:32px 20px}
+.side form{width:min(360px,100%);display:grid;gap:14px}.side h2{font-size:26px;margin:0}
+.side label{display:grid;gap:4px;margin:0}.side input{padding:12px;border-radius:10px}.side .btn{padding:13px;border-radius:10px;font-weight:700}
+.side p{margin:0;color:var(--mute);font-size:13px}.side p.r{color:var(--r)}
+.side footer{text-align:center;border-top:1px solid var(--line);padding-top:18px;width:min(360px,100%)}
+.side footer b{display:block;font-size:18px}.side footer a{display:inline-block;margin-top:8px;border:1px solid var(--blue);color:var(--blue);border-radius:20px;padding:4px 18px;text-decoration:none}
+.lang{align-self:flex-end;background:none;border:1px solid var(--line);color:var(--blue);border-radius:20px;padding:4px 16px;font:inherit;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.login[hidden],.app[hidden]{display:none}
+@media(max-width:800px){.login{grid-template-columns:1fr}.hero{padding:28px 22px}.hero h1{font-size:44px}}
+.gantt{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;margin:10px 0}.track{background:#e6edfb;border-radius:6px}.track i{display:block;height:18px;background:var(--blue);border-radius:6px}
+.task{display:grid;gap:2px;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0 0 8px}.task small{color:var(--mute)}.task button{justify-self:start}
+body.dark{--bg:#0b1220;--line:#27365a;--navy:#e8eefc;--mute:#9fb0d0;--g:#4ade80;--y:#fbbf24;--r:#f87171;color-scheme:dark}
+body.dark .card,body.dark .side,body.dark .side form,body.dark .login{background:#121c33}
+body.dark input,body.dark select{background:#0b1220}body.dark .link,body.dark .side footer a,body.dark .lang{color:#93c5fd}body.dark .bar,body.dark .track{background:#27365a}body.dark .matrix div{color:#0b2a5b}
+</style>
+</head>
+<body>
+<div class="login"></div><div class="app" hidden><nav></nav><main></main></div>
+<script>
+const LINKEDIN='https://www.linkedin.com/in/naifalmahfoudh';
+let user=false;
+let en=false;
+const EN={"محور": "Mehwar", "نظام إدارة المحافظ والمشاريع": "Portfolio and project management system", "الموارد والمخاطر وقياس الأداء في مكان واحد.": "Resources, risks and performance in one place.", "تسجيل الدخول": "Sign in", "اسم المستخدم": "Username", "كلمة المرور": "Password", "دخول": "Sign in", "دخول تجريبي: اكتب أي اسم وكلمة مرور": "Demo sign-in: any username and password", "اكتب اسم المستخدم وكلمة المرور.": "Enter a username and password.", "لوحة المعلومات": "Dashboard", "المشاريع": "Projects", "طلب جديد": "New request", "الموارد": "Resources", "المخاطر": "Risks", "خروج": "Sign out", "المشاريع النشطة": "Active projects", "مخاطر عالية": "High risks", "موظفون فوق طاقتهم": "Overloaded people", "ترتيب مشاريع المحفظة": "Portfolio ranking", "المشروع": "Project", "الدرجة": "Score", "أداء التكلفة": "CPI", "أداء الجدول": "SPI", "التقدم": "Progress", "منصة الخدمات الرقمية": "Digital Services Platform", "تطوير مركز البيانات": "Data Center Upgrade", "تطبيق العملاء": "Customer Mobile App", "المتطلبات": "Requirements", "تصميم قاعدة البيانات": "Database design", "الواجهات": "Interfaces", "الاختبار": "Testing", "التقييم": "Assessment", "المشتريات": "Procurement", "النقل": "Migration", "دراسة المستخدمين": "User research", "النموذج الأولي": "Prototype", "التطوير": "Development", "لا توجد مهام بعد.": "No tasks yet.", "تقييم مشروع جديد": "Score a new project", "اسم المشروع": "Project name", "التوافق الاستراتيجي": "Strategic fit", "العائد": "Return", "انخفاض المخاطرة": "Low risk", "توفر الموارد": "Resources available", "اعتماد المشروع": "Approve project", "اكتب اسم المشروع.": "Enter a project name.", "تحميل الأسبوع": "Weekly workload", "سارة، محللة": "Sara, analyst", "عمر، مطور": "Omar, developer", "لينا، مصممة": "Lina, designer", "فهد، مختبر": "Fahad, tester", "تخصيص وقت": "Allocate time", "الموظف": "Person", "النسبة المضافة %": "Add %", "تخصيص": "Allocate", "اكتب نسبة أكبر من صفر.": "Enter a percentage above 0.", "مصفوفة المخاطر": "Risk matrix", "الصفوف: الاحتمال. الأعمدة: الأثر.": "Rows: probability. Columns: impact.", "سجل المخاطر": "Risk register", "تأخر المورّد": "Vendor delay", "مغادرة موظف رئيسي": "Key staff leaving", "توسع النطاق": "Scope growth", "عالٍ": "High", "متوسط": "Medium", "منخفض": "Low", "تسجيل خطر": "Record a risk", "الوصف": "Description", "الاحتمال": "Probability", "الأثر": "Impact", "حفظ الخطر": "Save risk", "اكتب وصف الخطر.": "Enter a description.", "خطر عالٍ: تم تصعيده لمدير المحفظة.": "High risk: escalated to the portfolio manager."};
+Object.assign(EN,{"الخطة الزمنية": "Timeline", "التنبيهات": "Alerts", "ابحث عن مشروع": "Search projects", "إضافة مهمة": "Add a task", "اسم المهمة": "Task name", "إضافة": "Add", "خطة المشروع: 24 أسبوعاً": "Project plan: 24 weeks", "التخطيط": "Planning", "التحليل": "Analysis", "التصميم": "Design", "الإطلاق": "Deployment", "مشروع متعثر:": "Project in trouble:", "يحتاج متابعة:": "Needs attention:", "خطر عالٍ:": "High risk:", "قارب الحد الأقصى:": "Near capacity:", "لا توجد تنبيهات.": "No alerts.", "استعادة البيانات": "Reset data"});
+Object.assign(EN,{"لوحة المهام": "Task board", "الدور": "Role", "مدير المحفظة": "Portfolio manager", "عضو فريق": "Team member", "قيد التنفيذ": "In progress", "منجزة": "Done", "إرجاع": "Reopen", "تم الإنجاز": "Mark done", "لا توجد مهام.": "No tasks.", "القيمة المكتسبة (بالألف ريال)": "Earned value (SAR thousands)", "القيمة المخططة": "Planned value", "القيمة المكتسبة": "Earned value", "التكلفة الفعلية": "Actual cost", "تحديث": "Update", "إغلاق": "Close"});
+Object.assign(EN,{"طلبات التغيير": "Change requests", "ساعات العمل": "Timesheets", "سجل النشاط": "Activity log", "اعتماد": "Approve", "رفض": "Reject", "معتمد": "Approved", "مرفوض": "Rejected", "بانتظار الاعتماد": "Pending approval", "طلب تغيير جديد": "New change request", "وصف التغيير": "Change description", "إرسال": "Submit", "الطلبات": "Requests", "لا توجد طلبات.": "No requests.", "تسجيل ساعات": "Log hours", "عدد الساعات": "Hours", "تسجيل": "Save", "الساعات المسجلة": "Logged hours", "لا توجد ساعات.": "No hours logged.", "اكتب من 1 إلى 12 ساعة.": "Enter 1 to 12 hours.", "آخر العمليات": "Recent activity", "لا توجد عمليات بعد.": "No activity yet.", "أرسل طلب تغيير": "Submitted a change request", "سجل ساعات عمل": "Logged work hours", "اعتمد": "Approved", "أغلق خطراً": "Closed a risk", "حدّث مهمة": "Updated a task", "حدّث القيمة المكتسبة": "Updated earned value", "أضاف مهمة": "Added a task", "سجل خطراً": "Recorded a risk", "خصص وقتاً": "Allocated time", "اعتمد مشروعاً": "Approved a project"});
+Object.assign(EN,{"التقارير": "Reports", "الوضع الليلي": "Dark mode", "الوضع النهاري": "Light mode", "حالة المشاريع": "Project health", "سليم": "Healthy", "يحتاج متابعة": "Needs attention", "متعثر": "In trouble", "المخاطر حسب المستوى": "Risks by level", "الساعات المعتمدة لكل مشروع": "Approved hours by project"});
+function tr(x){if(!en)return x;const k=x.trim();if(EN[k])return x.replace(k,EN[k]);
+return x.replace(/^(.*): المهام، أُنجز (\d+)%$/,(m,n,p)=>`${EN[n]||n}: tasks, ${p}% done`).replace(/^لم يُحفظ: تحميل (.*) سيصل إلى (\d+)%.*$/,(m,n,p)=>`Not saved: ${EN[n]||n} would reach ${p}%. Manager approval is needed.`)}
+function translate(){const h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';if(!en)return;
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.parentNode.tagName!='SCRIPT')n.nodeValue=tr(n.nodeValue);document.querySelectorAll('[placeholder]').forEach(i=>{i.placeholder=tr(i.placeholder);i.setAttribute('aria-label',i.placeholder)})}
+
+const pages=['لوحة المعلومات','المشاريع','طلب جديد','الموارد','المخاطر','الخطة الزمنية','لوحة المهام','طلبات التغيير','ساعات العمل','سجل النشاط','التقارير'];
+let dark=false,sortKey='s';try{dark=!!localStorage.getItem('mehwar-dark')}catch(e){}
+const changes=[],hours=[],log=[];let uname='';
+const note=(a,x)=>{log.unshift([uname,a,x]);log.length=Math.min(log.length,50)};
+let role='manager';
+const projects=[
+{n:'منصة الخدمات الرقمية',s:4.6,cpi:.96,spi:.97,t:[['المتطلبات',1],['تصميم قاعدة البيانات',1],['الواجهات',0],['الاختبار',0]]},
+{n:'تطوير مركز البيانات',s:4.1,cpi:.91,spi:.89,t:[['التقييم',1],['المشتريات',0],['النقل',0]]},
+{n:'تطبيق العملاء',s:3.8,cpi:.82,spi:.84,t:[['دراسة المستخدمين',1],['النموذج الأولي',0],['التطوير',0]]}];
+const people=[['سارة، محللة',85],['عمر، مطور',95],['لينا، مصممة',60],['فهد، مختبر',40]];
+const risks=[['تأخر المورّد',4,4],['مغادرة موظف رئيسي',2,4],['توسع النطاق',3,3]];
+let page=pages[0],open=0,msg='';
+const $=s=>document.querySelector(s);
+const tone=v=>v>=.95?'g':v>=.85?'y':'r';
+const load=v=>v>100?'r':v>90?'y':'g';
+const level=x=>x>=15?['عالٍ','r']:x>=7?['متوسط','y']:['منخفض','g'];
+const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;background:var(--${c})"></i></div>`;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const done=p=>Math.round(p.t.filter(x=>x[1]).length/p.t.length*100)||0;
+const card=(h,b)=>`<section class="card"><h2>${h}</h2>${b}</section>`;
+const views={
+[pages[0]](){const high=risks.filter(r=>r[1]*r[2]>=15).length,over=people.filter(p=>p[1]>100).length;
+return `<div class="grid">${[['المشاريع النشطة',projects.length,''],['مخاطر عالية',high,high?'r':'g'],['موظفون فوق طاقتهم',over,over?'r':'g']].map(k=>`<div class="card">${k[0]}<span class="big ${k[2]}">${k[1]}</span></div>`).join('')}</div>`+card('التنبيهات',alerts())+views.table()},
+table(){return card('ترتيب مشاريع المحفظة',`<input id="q" placeholder="ابحث عن مشروع" aria-label="ابحث عن مشروع"><table><tr><th>المشروع<th><button class="link" data-sort="s">الدرجة</button><th><button class="link" data-sort="cpi">أداء التكلفة</button><th><button class="link" data-sort="spi">أداء الجدول</button><th><button class="link" data-sort="done">التقدم</button></tr>${[...projects].sort((a,b)=>sortKey=='done'?done(b)-done(a):b[sortKey]-a[sortKey]).map(p=>`<tr><td><button class="link" data-open="${projects.indexOf(p)}">${esc(p.n)}</button><td>${p.s.toFixed(1)}<td class="${tone(p.cpi)}">${p.cpi.toFixed(2)}<td class="${tone(p.spi)}">${p.spi.toFixed(2)}<td>${bar(done(p),'blue')}</tr>`).join('')}</table>`)},
+[pages[1]](){const p=projects[open];return views.table()+evm(p)+card(esc(p.n)+': المهام، أُنجز '+done(p)+'%',p.t.length?p.t.map((t,i)=>`<p><label><input type="checkbox" data-task="${i}" ${t[1]?'checked':''}> ${esc(t[0])}</label></p>`).join(''):'لا توجد مهام بعد.')+card('إضافة مهمة',`<label>اسم المهمة<input id="tn"></label> <button class="btn" data-act="task">إضافة</button>`)},
+[pages[2]](){const f=(id,n)=>`<label>${n}<select id="${id}">${[1,2,3,4,5].map(i=>`<option ${i==3?'selected':''}>${i}</option>`).join('')}</select></label>`;
+return card('تقييم مشروع جديد',`<label>اسم المشروع<input id="name"></label><br>${f('a','التوافق الاستراتيجي')}${f('b','العائد')}${f('c','انخفاض المخاطرة')}${f('d','توفر الموارد')}<br><button class="btn" data-act="approve">اعتماد المشروع</button> <span class="r">${msg}</span>`)},
+[pages[3]](){return card('تحميل الأسبوع',`<table>${people.map(p=>`<tr><td>${p[0]}<td class="${load(p[1])}">${p[1]}%<td>${bar(p[1],load(p[1]))}</tr>`).join('')}</table>`)+card('تخصيص وقت',`<label>الموظف<select id="who">${people.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select></label><label>النسبة المضافة %<input id="pct" type="number" value="20" min="5" max="100"></label><button class="btn" data-act="alloc">تخصيص</button><p class="r">${msg}</p>`)},
+[pages[4]](){const cells=[];for(let p=5;p;p--)for(let i=1;i<=5;i++){const n=risks.filter(r=>r[1]==p&&r[2]==i).length;cells.push(`<div style="background:${p*i>=15?'#fca5a5':p*i>=7?'#fde68a':'#bbf7d0'}">${n||''}</div>`)}
+const f=(id,n)=>`<label>${n}<select id="${id}">${[1,2,3,4,5].map(i=>`<option>${i}</option>`).join('')}</select></label>`;
+return card('مصفوفة المخاطر',`<div class="matrix">${cells.join('')}</div><p>الصفوف: الاحتمال. الأعمدة: الأثر.</p>`)+card('سجل المخاطر',`<table>${risks.map(r=>{const l=level(r[1]*r[2]);return `<tr><td>${esc(r[0])}<td>${r[1]*r[2]}<td class="${l[1]}">${l[0]}<td><button class="link" data-close="${risks.indexOf(r)}">إغلاق</button></tr>`}).join('')}</table>`)+card('تسجيل خطر',`<label>الوصف<input id="rn"></label>${f('rp','الاحتمال')}${f('ri','الأثر')}<button class="btn" data-act="risk">حفظ الخطر</button><p class="r">${msg}</p>`)}};
+views[pages[5]]=()=>card('خطة المشروع: 24 أسبوعاً',[['التخطيط',1,2],['التحليل',3,6],['التصميم',7,9],['التطوير',10,19],['الاختبار',20,22],['الإطلاق',23,24]].map(x=>`<div class="gantt"><span>${x[0]}</span><div class="track"><i style="margin-inline-start:${(x[1]-1)/.24}%;width:${(x[2]-x[1]+1)/.24}%"></i></div></div>`).join(''));
+views[pages[6]]=()=>`<div class="grid">${[['قيد التنفيذ',0],['منجزة',1]].map(([h,v])=>card(h,projects.map((p,i)=>p.t.map((t,j)=>(t[1]?1:0)==v?`<p class="task"><span>${esc(t[0])}</span><small>${esc(p.n)}</small><button class="link" data-move="${i}-${j}">${v?'إرجاع':'تم الإنجاز'}</button></p>`:'').join('')).join('')||'<p>لا توجد مهام.</p>')).join('')}</div>`;
+function evm(p){const e=p.e||[500,Math.round(500*p.spi),Math.round(500*p.spi/p.cpi)],max=Math.max(...e,1),names=['القيمة المخططة','القيمة المكتسبة','التكلفة الفعلية'];
+return card('القيمة المكتسبة (بالألف ريال)',e.map((v,k)=>`<div class="gantt"><span>${names[k]}</span><div>${bar(v/max*100,['mute','blue','y'][k])}<b>${v}</b></div></div>`).join('')+`<p><span>أداء التكلفة</span> <b class="${tone(p.cpi)}">${p.cpi.toFixed(2)}</b> · <span>أداء الجدول</span> <b class="${tone(p.spi)}">${p.spi.toFixed(2)}</b></p>`+(role=='manager'?e.map((v,k)=>`<label><span>${names[k]}</span><input id="e${k}" type="number" min="1" value="${v}" style="width:100px"></label>`).join('')+'<button class="btn" data-act="evm">تحديث</button>':''))}
+const opts=()=>projects.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
+const state=(x,k,i)=>x.s?`<b class="${x.s=='معتمد'?'g':'r'}">${x.s}</b>`:role=='manager'?`<button class="link" data-ok="${k}-${i}">اعتماد</button> · <button class="link" data-no="${k}-${i}">رفض</button>`:'<b class="y">بانتظار الاعتماد</b>';
+views[pages[7]]=()=>card('طلب تغيير جديد',`<label><span>المشروع</span><select id="cp">${opts()}</select></label><label><span>وصف التغيير</span><input id="cd"></label><button class="btn" data-act="change">إرسال</button>`)+card('الطلبات',changes.length?`<table>${changes.map((x,i)=>`<tr><td><span>${esc(x.p)}</span><td>${esc(x.d)}<td>${state(x,'c',i)}</tr>`).join('')}</table>`:'<p>لا توجد طلبات.</p>');
+views[pages[8]]=()=>{const mine=hours.map((x,i)=>[x,i]).filter(([x])=>role=='manager'||x.u==uname);return card('تسجيل ساعات',`<label><span>المشروع</span><select id="hp">${opts()}</select></label><label><span>عدد الساعات</span><input id="hh" type="number" min="1" max="12" value="4"></label><button class="btn" data-act="hours">تسجيل</button><p class="r">${msg}</p>`)+card('الساعات المسجلة',mine.length?`<table>${mine.map(([x,i])=>`<tr><td>${esc(x.u)}<td><span>${esc(x.p)}</span><td>${x.h}<td>${state(x,'h',i)}</tr>`).join('')}</table>`:'<p>لا توجد ساعات.</p>')};
+views[pages[9]]=()=>card('آخر العمليات',log.length?`<table>${log.map(x=>`<tr><td>${esc(x[0])}<td><span>${x[1]}</span><td><span>${esc(x[2])}</span></tr>`).join('')}</table>`:'<p>لا توجد عمليات بعد.</p>');
+views[pages[10]]=()=>{const share=(rows,total)=>rows.map(([n,v,c])=>`<div class="gantt"><span>${n}</span><div>${bar(total?v/total*100:0,c)}<b>${v}</b></div></div>`).join('');
+const st=[0,0,0];projects.forEach(p=>st[{g:0,y:1,r:2}[tone(Math.min(p.cpi,p.spi))]]++);
+const rk=[0,0,0];risks.forEach(r=>{const x=r[1]*r[2];rk[x>=15?2:x>=7?1:0]++});
+const hp=projects.map(p=>[esc(p.n),hours.filter(h=>h.p==p.n&&h.s=='معتمد').reduce((a,h)=>a+h.h,0),'blue']),th=hp.reduce((a,x)=>a+x[1],0);
+return card('حالة المشاريع',share([['سليم',st[0],'g'],['يحتاج متابعة',st[1],'y'],['متعثر',st[2],'r']],projects.length))+card('المخاطر حسب المستوى',share([['منخفض',rk[0],'g'],['متوسط',rk[1],'y'],['عالٍ',rk[2],'r']],risks.length))+card('الساعات المعتمدة لكل مشروع',share(hp,th))};
+function theme(){document.body.classList.toggle('dark',dark)}
+function alerts(){const a=[];projects.forEach(p=>{if(Math.min(p.cpi,p.spi)<.85)a.push(['r','مشروع متعثر:',p.n]);else if(Math.min(p.cpi,p.spi)<.95)a.push(['y','يحتاج متابعة:',p.n])});
+risks.forEach(r=>{if(r[1]*r[2]>=15)a.push(['r','خطر عالٍ:',r[0]])});people.forEach(p=>{if(p[1]>=90)a.push(['y','قارب الحد الأقصى:',p[0]])});
+return a.map(x=>`<p><b class="${x[0]}">●</b> <span>${x[1]}</span> <span>${esc(x[2])}</span></p>`).join('')||'<p>لا توجد تنبيهات.</p>'}
+function save(){try{localStorage.setItem('mehwar',JSON.stringify({projects,people,risks,changes,hours,log}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('mehwar'));if(d){projects.splice(0,projects.length,...d.projects);people.splice(0,people.length,...d.people);risks.splice(0,risks.length,...d.risks);changes.push(...d.changes||[]);hours.push(...d.hours||[]);log.push(...d.log||[])}}catch(e){}
+function login(){const l=$('.login');l.hidden=user;$('.app').hidden=!user;if(user)return;
+const link=LINKEDIN?`<a href="${LINKEDIN}" target="_blank" rel="noopener">حسابي في لينكدإن</a>`:'لينكدإن: أضف الرابط';
+l.innerHTML=`<div class="hero"><h1>محور</h1><p>نظام إدارة المحافظ والمشاريع</p><p>الموارد والمخاطر وقياس الأداء في مكان واحد.</p></div><div class="side"><button class="lang" data-act="lang" type="button">${en?'العربية':'English'}</button><form><h2>تسجيل الدخول</h2><label><span>اسم المستخدم</span><input id="u" autocomplete="off"></label><label><span>كلمة المرور</span><input id="pw" type="password" autocomplete="off"></label><label><span>الدور</span><select id="role"><option value="manager">مدير المحفظة</option><option value="member">عضو فريق</option></select></label><button class="btn">دخول</button><p class="r" id="err"></p><p>دخول تجريبي: اكتب أي اسم وكلمة مرور</p></form><footer dir="ltr"><b>Naif Almahfoudh</b>Systems Analyst &amp; Designer<br><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></footer></div>`;translate()}
+document.addEventListener('submit',e=>{e.preventDefault();if($('#u').value.trim()&&$('#pw').value){user=true;uname=$('#u').value.trim();role=$('#role').value;page=pages[0];render()}else $('#err').textContent=tr('اكتب اسم المستخدم وكلمة المرور.')});
+function render(){theme();save();login();if(!user)return;$('nav').innerHTML='<b>محور</b>'+pages.filter((p,i)=>role=='manager'||[0,1,5,6,8].includes(i)).map(p=>`<button data-page="${p}" aria-current="${p==page}">${p}</button>`).join('')+'<button data-act="dark">'+(dark?'الوضع النهاري':'الوضع الليلي')+'</button><button data-act="reset">استعادة البيانات</button><button data-act="out">خروج</button><button data-act="lang">'+(en?'العربية':'English')+'</button>';$('main').innerHTML=`<h1>${page}</h1>`+views[page]();translate()}
+document.addEventListener('click',e=>{const d=e.target.dataset;
+if(d.act=='reset'){try{localStorage.removeItem('mehwar')}catch(e){}location.reload();return}
+else if(d.close){note('أغلق خطراً',risks[+d.close][0]);risks.splice(+d.close,1);msg=''}
+else if(d.move){const[i,j]=d.move.split('-');projects[i].t[j][1]=projects[i].t[j][1]?0:1;note('حدّث مهمة',projects[i].t[j][0])}
+else if(d.act=='evm'){const e=[0,1,2].map(k=>+$('#e'+k).value);if(e.every(v=>v>0)){const p=projects[open];p.e=e;p.cpi=e[1]/e[2];p.spi=e[1]/e[0];note('حدّث القيمة المكتسبة',p.n)}}
+else if(d.act=='change'){const t=$('#cd').value.trim();if(t){const p=projects[$('#cp').value].n;changes.unshift({p,d:t});note('أرسل طلب تغيير',p)}}
+else if(d.act=='hours'){const h=+$('#hh').value,p=projects[$('#hp').value].n;if(h>=1&&h<=12){hours.unshift({u:uname,p,h});msg='';note('سجل ساعات عمل',p)}else msg='اكتب من 1 إلى 12 ساعة.'}
+else if(d.ok||d.no){const[k,i]=(d.ok||d.no).split('-'),x=(k=='c'?changes:hours)[i];x.s=d.ok?'معتمد':'مرفوض';note(d.ok?'اعتمد':'رفض',x.p)}
+else if(d.act=='dark'){dark=!dark;try{localStorage.setItem('mehwar-dark',dark?'1':'')}catch(e){}}
+else if(d.sort){sortKey=d.sort}
+else if(d.act=='task'){const n=$('#tn').value.trim();if(n){projects[open].t.push([n,0]);note('أضاف مهمة',n)}}
+else if(d.act=='lang'){en=!en;msg=''}else if(d.act=='out'){user=false;page=pages[0]}else if(d.page){page=d.page;msg=''}else if(d.open){open=+d.open;page=pages[1]}
+else if(d.act=='approve'){const n=$('#name').value.trim();if(!n){msg='اكتب اسم المشروع.';$('main .r').textContent=tr(msg);return}
+const v=id=>+$('#'+id).value;projects.push({n,s:v('a')*.35+v('b')*.3+v('c')*.2+v('d')*.15,cpi:1,spi:1,t:[]});note('اعتمد مشروعاً',n);page=pages[0];msg=''}
+else if(d.act=='alloc'){const p=people[$('#who').value],x=+$('#pct').value;if(!(x>0))msg='اكتب نسبة أكبر من صفر.';else if(p[1]+x>100)msg=`لم يُحفظ: تحميل ${p[0]} سيصل إلى ${p[1]+x}%. يلزم موافقة مدير الموارد.`;else{p[1]+=x;msg='';note('خصص وقتاً',p[0])}}
+else if(d.act=='risk'){const n=$('#rn').value.trim();if(!n)msg='اكتب وصف الخطر.';else{const p=+$('#rp').value,i=+$('#ri').value;risks.push([n,p,i]);note('سجل خطراً',n);msg=p*i>=15?'خطر عالٍ: تم تصعيده لمدير المحفظة.':''}}
+else return;render()});
+document.addEventListener('input',e=>{if(e.target.id!='q')return;const v=e.target.value.toLowerCase();e.target.parentNode.querySelectorAll('tr').forEach((r,i)=>{if(i)r.hidden=!r.textContent.toLowerCase().includes(v)})});
+document.addEventListener('change',e=>{const i=e.target.dataset.task;if(i!==undefined){projects[open].t[i][1]=e.target.checked?1:0;render()}});
+render();
+</script>
+</body>
+</html>
